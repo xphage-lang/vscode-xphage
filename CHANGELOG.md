@@ -6,6 +6,8 @@ here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-13
+
 ### Added
 
 - Language registration for `.xp`, `.xh`, `.xui` and `.xp0` with a
