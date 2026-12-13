@@ -19,12 +19,14 @@ Visual Studio Code.
 
 ## Install
 
-The extension is not on the VS Code Marketplace yet, so install
-it from the `.vsix` package:
+Download `vscode-xphage-0.1.0.vsix` from the
+[latest GitHub Release](https://github.com/xphage-lang/vscode-xphage/releases/latest),
+then install it as below. The extension is not on the VS Code
+Marketplace or Open VSX yet; those channels will be announced here
+when they are live.
 
-1. Download the `vscode-xphage-vsix` artifact from the latest
-   green [CI run](https://github.com/xphage-lang/vscode-xphage/actions)
-   (open the run, scroll to Artifacts), or build it from source:
+1. Download the `.vsix` from the release page above, or build it
+   from source:
 
    ```sh
    git clone https://github.com/xphage-lang/vscode-xphage
