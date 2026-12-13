@@ -13,6 +13,11 @@ here. The format follows
   skipping versions that are already published. A manual dispatch
   can publish an existing release tag without recreating its
   GitHub Release.
+- Extension 0.1.0 published on
+  [Open VSX](https://open-vsx.org/extension/xphage-lang/vscode-xphage);
+  README and the XPhage Book now link to it. Namespace ownership
+  verification is pending with the Open VSX team, so the listing
+  currently shows as unverified.
 
 ## [0.1.0] - 2026-12-13
 
