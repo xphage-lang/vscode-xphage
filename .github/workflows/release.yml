@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run compile
+      - name: Package .vsix
+        run: npx vsce package
+      - name: Checksums and release notes
+        run: |
+          sha256sum *.vsix > SHA256SUMS
+          cat > release-notes.md <<'EOF'
+          First release of the official XPhage extension for VS Code.
+
+          ## Features
+
+          - Syntax highlighting for `.xp`, `.xh`, `.xui` and `.xp0` files
+          - Live diagnostics, completion, hover and go-to-definition via `xphage lsp`
+          - Document formatting via `xphage fmt`
+          - Snippets for `pulse main`, `forge`, `probe`, `~link` and Echo
+
+          ## Install
+
+          Download `vscode-xphage-0.1.0.vsix` below and install it:
+
+          ```sh
+          code --install-extension vscode-xphage-0.1.0.vsix
+          ```
+
+          Or in VS Code: Extensions view → `...` menu → **Install from VSIX...**
+
+          **XPhage compiler 0.1.3 or newer** is required for the language
+          server and formatter. With an older compiler, syntax
+          highlighting and snippets work, but diagnostics, completion,
+          hover, go-to-definition and formatting do not.
+
+          Verify the download against `SHA256SUMS`.
+          EOF
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" *.vsix SHA256SUMS --title "XPhage for VS Code $GITHUB_REF_NAME" --notes-file release-notes.md
