@@ -3,6 +3,13 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to publish to Open VSX (for example v0.1.0)"
+        required: true
+        default: "v0.1.0"
+        type: string
 
 permissions:
   contents: write
@@ -12,6 +19,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -21,11 +30,32 @@ jobs:
       - run: npm run compile
       - name: Package .vsix
         run: npx vsce package
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          set -eu
+          if [ -z "${OVSX_PAT:-}" ]; then
+            echo "OVSX_PAT secret is not set" >&2
+            exit 1
+          fi
+          version="$(node -p "require('./package.json').version")"
+          if curl -fsS "https://open-vsx.org/api/xphage-lang/vscode-xphage/${version}" >/dev/null; then
+            echo "xphage-lang.vscode-xphage ${version} is already on Open VSX; skipping publish."
+            exit 0
+          fi
+          if curl -fsS "https://open-vsx.org/api/xphage-lang" >/dev/null; then
+            echo "Open VSX namespace xphage-lang already exists."
+          else
+            npx --yes ovsx create-namespace xphage-lang
+          fi
+          npx --yes ovsx publish *.vsix
       - name: Checksums and release notes
+        if: github.event_name == 'push'
         run: |
           sha256sum *.vsix > SHA256SUMS
           cat > release-notes.md <<'EOF'
-          First release of the official XPhage extension for VS Code.
+          Official XPhage extension for VS Code.
 
           ## Features
 
@@ -36,10 +66,12 @@ jobs:
 
           ## Install
 
-          Download `vscode-xphage-0.1.0.vsix` below and install it:
+          Install from
+          [Open VSX](https://open-vsx.org/extension/xphage-lang/vscode-xphage),
+          or download the `.vsix` below and install it:
 
           ```sh
-          code --install-extension vscode-xphage-0.1.0.vsix
+          code --install-extension vscode-xphage-<version>.vsix
           ```
 
           Or in VS Code: Extensions view → `...` menu → **Install from VSIX...**
@@ -52,6 +84,7 @@ jobs:
           Verify the download against `SHA256SUMS`.
           EOF
       - name: Create GitHub Release
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" *.vsix SHA256SUMS --title "XPhage for VS Code $GITHUB_REF_NAME" --notes-file release-notes.md
