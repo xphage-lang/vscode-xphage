@@ -17,7 +17,41 @@ Visual Studio Code.
   formatter, in the standard library style
 - Snippets for `pulse main`, `forge`, `probe`, `~link` and Echo
 
+## Install
+
+The extension is not on the VS Code Marketplace yet, so install
+it from the `.vsix` package:
+
+1. Download the `vscode-xphage-vsix` artifact from the latest
+   green [CI run](https://github.com/xphage-lang/vscode-xphage/actions)
+   (open the run, scroll to Artifacts), or build it from source:
+
+   ```sh
+   git clone https://github.com/xphage-lang/vscode-xphage
+   cd vscode-xphage
+   npm ci
+   npm run package   # builds vscode-xphage-0.1.0.vsix
+   ```
+
+2. Install the `.vsix`:
+
+   ```sh
+   code --install-extension vscode-xphage-0.1.0.vsix
+   ```
+
+   Or in VS Code: Extensions view → `...` menu → **Install from
+   VSIX...** and pick the file.
+
+3. Reload VS Code and open a `.xp` file.
+
 ## Requirements
+
+**XPhage compiler 0.1.3 or newer** is required for the language
+server and formatter: the extension drives `xphage lsp` and
+`xphage fmt`, which first ship in v0.1.3. With an older compiler
+(such as v0.1.2) on your `PATH`, syntax highlighting and
+snippets work, but live diagnostics, completion, hover,
+go-to-definition and formatting do not.
 
 The extension drives the `xphage` compiler binary; it does not bundle
 one. Install the compiler first, for example with
