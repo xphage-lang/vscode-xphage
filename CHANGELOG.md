@@ -6,6 +6,14 @@ here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Release workflow publishes the packaged `.vsix` to Open VSX
+  (namespace `xphage-lang`) using the `OVSX_PAT` repository secret,
+  skipping versions that are already published. A manual dispatch
+  can publish an existing release tag without recreating its
+  GitHub Release.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added
