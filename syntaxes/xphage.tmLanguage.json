@@ -1,1 +1,213 @@
-{"$schema":"https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json","name":"XPhage","patterns":[{"include":"#comments"},{"include":"#strings"},{"include":"#link"},{"include":"#keywords"},{"include":"#types"},{"include":"#numbers"},{"include":"#functions"},{"include":"#constants"},{"include":"#operators"}],"repository":{"comments":{"patterns":[{"match":"///.*$","name":"comment.line.documentation.xphage"},{"match":"//.*$","name":"comment.line.double-slash.xphage"},{"begin":"/\\*","end":"\\*/","name":"comment.block.xphage"}]},"constants":{"patterns":[{"match":"\\b(true|false)\\b","name":"constant.language.xphage"}]},"functions":{"patterns":[{"match":"(?<=\\bpulse\\s+)[A-Za-z_][A-Za-z0-9_]*","name":"entity.name.function.xphage"},{"match":"\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()","name":"variable.function.xphage"}]},"keywords":{"patterns":[{"match":"\\b(pulse|forge|enum|nexus|impl|realm|extern|async)\\b","name":"keyword.declaration.xphage"},{"match":"\\b(if|elif|else|while|for|in|probe|diverge|return|break|continue|spawn|yield|await|unsafe)\\b","name":"keyword.control.xphage"},{"match":"\\b(atom|shadow|const|global|flux|ref|mut_ref|own)\\b","name":"storage.type.xphage"},{"match":"\\b(beam|scan|cast)\\b","name":"support.function.builtin.xphage"}]},"link":{"patterns":[{"match":"~link\\b","name":"keyword.control.import.xphage"}]},"numbers":{"patterns":[{"match":"\\b(0[xX][0-9a-fA-F_]+|0[bB][01_]+|[0-9][0-9_]*(\\.[0-9_]+)?([eE][+-]?[0-9]+)?)\\b","name":"constant.numeric.xphage"}]},"operators":{"patterns":[{"match":"->|=>|==|!=|<=|>=|&&|\\|\\||[+\\-*/%=<>!&|^~?:]","name":"keyword.operator.xphage"}]},"strings":{"patterns":[{"begin":"f\"","end":"\"","name":"string.quoted.double.interpolated.xphage","patterns":[{"match":"\\\\.","name":"constant.character.escape.xphage"},{"begin":"\\{","end":"\\}","name":"meta.embedded.line.xphage","patterns":[{"include":"#keywords"},{"include":"#types"},{"include":"#numbers"},{"include":"#functions"}]}]},{"begin":"\"","end":"\"","name":"string.quoted.double.xphage","patterns":[{"match":"\\\\.","name":"constant.character.escape.xphage"}]},{"match":"'(\\\\.|[^'\\\\])'","name":"string.quoted.single.xphage"}]},"types":{"patterns":[{"match":"\\b(int|float|bool|str|char|void|Vec|Map|Set|Option|Result|Echo|EchoStr|EchoFloat|EchoBool)\\b","name":"support.type.builtin.xphage"},{"match":"\\b[A-Z][A-Za-z0-9_]*\\b","name":"entity.name.type.xphage"}]}},"scopeName":"source.xphage"}
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "XPhage",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#link"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#xui"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "match": "///.*$",
+          "name": "comment.line.documentation.xphage"
+        },
+        {
+          "match": "//.*$",
+          "name": "comment.line.double-slash.xphage"
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "name": "comment.block.xphage"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "match": "\\b(true|false)\\b",
+          "name": "constant.language.xphage"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "(?<=\\bpulse\\s+)[A-Za-z_][A-Za-z0-9_]*",
+          "name": "entity.name.function.xphage"
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()",
+          "name": "variable.function.xphage"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(pulse|forge|enum|nexus|impl|realm|extern|async)\\b",
+          "name": "keyword.declaration.xphage"
+        },
+        {
+          "match": "\\b(if|elif|else|while|for|in|probe|diverge|return|break|continue|spawn|yield|await|unsafe)\\b",
+          "name": "keyword.control.xphage"
+        },
+        {
+          "match": "\\b(atom|shadow|const|global|flux|ref|mut_ref|own)\\b",
+          "name": "storage.type.xphage"
+        },
+        {
+          "match": "\\b(beam|scan|cast)\\b",
+          "name": "support.function.builtin.xphage"
+        }
+      ]
+    },
+    "link": {
+      "patterns": [
+        {
+          "match": "~link\\b",
+          "name": "keyword.control.import.xphage"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b(0[xX][0-9a-fA-F_]+|0[bB][01_]+|[0-9][0-9_]*(\\.[0-9_]+)?([eE][+-]?[0-9]+)?)\\b",
+          "name": "constant.numeric.xphage"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "->|=>|==|!=|<=|>=|&&|\\|\\||[+\\-*/%=<>!&|^~?:]",
+          "name": "keyword.operator.xphage"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "begin": "f\"",
+          "end": "\"",
+          "name": "string.quoted.double.interpolated.xphage",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.xphage"
+            },
+            {
+              "begin": "\\{",
+              "end": "\\}",
+              "name": "meta.embedded.line.xphage",
+              "patterns": [
+                {
+                  "include": "#keywords"
+                },
+                {
+                  "include": "#types"
+                },
+                {
+                  "include": "#numbers"
+                },
+                {
+                  "include": "#functions"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.xphage",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.xphage"
+            }
+          ]
+        },
+        {
+          "match": "'(\\\\.|[^'\\\\])'",
+          "name": "string.quoted.single.xphage"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "match": "\\b(int|float|bool|str|char|void|Vec|Map|Set|Option|Result|Echo|EchoStr|EchoFloat|EchoBool)\\b",
+          "name": "support.type.builtin.xphage"
+        },
+        {
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+          "name": "entity.name.type.xphage"
+        }
+      ]
+    },
+    "xui": {
+      "patterns": [
+        {
+          "match": "\\b(fusion|strand)\\b",
+          "name": "keyword.declaration.xui.xphage"
+        },
+        {
+          "match": "\\b(emit|absorb|repeat|weave|tween)\\b",
+          "name": "keyword.control.xui.xphage"
+        },
+        {
+          "match": "\\b(Beacon|BeamBar|Choice|Divider|Fan|Glyph|Halo|Image|Input|Mesh|NavOrbit|OrbitH|Orbit|Probe|PulseBar|Rise|Scaffold|Signal|Slider|Spacer|Stream|Tag|TextField|Tick|Toggle|Trigger|Veil|Vision)\\b",
+          "name": "support.class.xui.xphage"
+        },
+        {
+          "match": "(?<=\\.)(padding|background|color|corner_radius|width|height|fill_width|fill_height|fill|weight|gap|foreground|font_scale|size|align|justify|font_size|font_weight|letter_spacing|type|shadow|elevation|alpha|rotate|scale|translate|disabled|theme|keyboard|multiline)\\b",
+          "name": "support.function.modifier.xui.xphage"
+        },
+        {
+          "match": "\\b(top_bar|content|bottom_bar|fab)(?=\\s*:)",
+          "name": "variable.parameter.slot.xui.xphage"
+        },
+        {
+          "match": "\\b(surface|primary|background|border|error|success|caption|body|subtitle|title|headline|display|regular|medium|semibold|bold|start|center|end|stretch|email|number|password|phone|url)\\b",
+          "name": "constant.language.xui.xphage"
+        },
+        {
+          "match": "\\b(fusion_toast|fusion_dialog|fusion_bottom_sheet|fusion_menu|fusion_nav_push|fusion_nav_pop|fusion_nav_back|fusion_nav_replace|fusion_nav_route|fusion_theme_dark|fusion_theme_light|fusion_theme_set|fusion_lazy_list|fusion_swipe_back|fusion_pinch)\\b",
+          "name": "support.function.fusion.xphage"
+        }
+      ]
+    }
+  },
+  "scopeName": "source.xphage"
+}
