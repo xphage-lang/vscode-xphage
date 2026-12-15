@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing release tag to publish to Open VSX (for example v0.1.0)"
+        description: "Existing release tag to publish to Open VSX (for example v0.1.1)"
         required: true
-        default: "v0.1.0"
+        default: "v0.1.1"
         type: string
 
 permissions:
@@ -62,7 +62,7 @@ jobs:
           - Syntax highlighting for `.xp`, `.xh`, `.xui` and `.xp0` files
           - Live diagnostics, completion, hover and go-to-definition via `xphage lsp`
           - Document formatting via `xphage fmt`
-          - Snippets for `pulse main`, `forge`, `probe`, `~link` and Echo
+          - Snippets for `pulse main`, `forge`, `probe`, `~link`, Echo and Fusion `.xui`
 
           ## Install
 
@@ -76,10 +76,9 @@ jobs:
 
           Or in VS Code: Extensions view → `...` menu → **Install from VSIX...**
 
-          **XPhage compiler 0.1.3 or newer** is required for the language
-          server and formatter. With an older compiler, syntax
-          highlighting and snippets work, but diagnostics, completion,
-          hover, go-to-definition and formatting do not.
+          **XPhage compiler 0.2.3 or newer** is recommended for the
+          language server and formatter. Syntax highlighting and
+          snippets work without a compiler.
 
           Verify the download against `SHA256SUMS`.
           EOF
