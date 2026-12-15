@@ -3,6 +3,11 @@
 Official [XPhage](https://xphage-lang.github.io/) language support for
 Visual Studio Code.
 
+New to XPhage? Start with [The XPhage Book](https://xphage-lang.github.io/book/),
+browse packages on [Spore](https://xphage-lang.github.io/Spore/), and see the
+compiler itself at [xphage-lang/XPhage](https://github.com/xphage-lang/XPhage)
+— a star there helps other developers find the language.
+
 ## Features
 
 - Syntax highlighting for `.xp`, `.xh`, `.xui` and `.xp0` files
@@ -23,6 +28,16 @@ Visual Studio Code.
   Fusion `.xui` apps, cards, text/search fields, lazy lists,
   dialogs, sheets, menus, components and `flux` state
 
+## Try it
+
+```xphage
+pulse main() {
+    beam "Hello from XPhage"
+}
+```
+
+Save as `hello.xp` and run `xphage run hello.xp`.
+
 ## Install
 
 Install from
@@ -30,7 +45,7 @@ Install from
 (verified `xphage-lang` namespace; search for
 `xphage-lang.vscode-xphage` in VS Code-compatible
 editors that use Open VSX), or download
-`vscode-xphage-0.1.1.vsix` from the
+`vscode-xphage-0.1.2.vsix` from the
 [latest GitHub Release](https://github.com/xphage-lang/vscode-xphage/releases/latest)
 and install it as below. The extension is not on the VS Code
 Marketplace yet; that channel will be announced here when it is
@@ -43,13 +58,13 @@ live.
    git clone https://github.com/xphage-lang/vscode-xphage
    cd vscode-xphage
    npm ci
-   npm run package   # builds vscode-xphage-0.1.1.vsix
+   npm run package   # builds vscode-xphage-0.1.2.vsix
    ```
 
 2. Install the `.vsix`:
 
    ```sh
-   code --install-extension vscode-xphage-0.1.1.vsix
+   code --install-extension vscode-xphage-0.1.2.vsix
    ```
 
    Or in VS Code: Extensions view → `...` menu → **Install from
@@ -59,7 +74,7 @@ live.
 
 ## Requirements
 
-**XPhage compiler 0.2.3 or newer** is recommended. The extension
+**XPhage compiler 0.2.4 or newer** is recommended. The extension
 drives `xphage lsp` and `xphage fmt` from the installed compiler,
 so diagnostics, completion, hover, go-to-definition, document
 symbols and formatting follow that compiler version. Syntax
