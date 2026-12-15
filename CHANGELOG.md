@@ -16,8 +16,8 @@ here. The format follows
 - Extension 0.1.0 published on
   [Open VSX](https://open-vsx.org/extension/xphage-lang/vscode-xphage);
   README and the XPhage Book now link to it. Namespace ownership
-  verification is pending with the Open VSX team, so the listing
-  currently shows as unverified.
+  was granted by the Open VSX team, so the listing now shows as
+  verified.
 
 ## [0.1.0] - 2026-12-13
 
