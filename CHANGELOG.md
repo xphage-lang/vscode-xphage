@@ -6,6 +6,14 @@ here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-15
+
+### Changed
+
+- README now links to The XPhage Book, Spore and the main
+  xphage-lang/XPhage repository, includes a hello-world example,
+  and recommends XPhage compiler 0.2.4 or newer.
+
 ## [0.1.1] - 2026-12-15
 
 ### Added
