@@ -1,1 +1,185 @@
-{"echo":{"body":["~link \"task\"","","pulse main() {","\tatom e = echo_spawn(|| -> int { return ${1:42} })","\tbeam echo_wait(e)","\techo_free(e)","}"],"description":"Spawn an Echo and wait for its result","prefix":"echo"},"for":{"body":["for ${1:item} in ${2:items} {","\tbeam $1","}"],"description":"For loop","prefix":"for"},"forge":{"body":["forge ${1:Name} {","\t${2:field}: ${3:int}","}"],"description":"Record type declaration","prefix":"forge"},"link":{"body":["~link \"${1:json}\""],"description":"Link a standard library module","prefix":"link"},"probe":{"body":["probe ${1:value} {","\tdiverge ${2:Variant} -> $0","}"],"description":"Pattern matching","prefix":"probe"},"probe result":{"body":["probe ${1:result} {","\tdiverge Result.Ok(${2:value}) -> beam $2","\tdiverge Result.Err(${3:error}) -> beam $3","}"],"description":"Match on a Result","prefix":"proberesult"},"pulse":{"body":["pulse ${1:name}(${2:arg}: ${3:int}) -> ${4:int} {","\treturn $0","}"],"description":"Function declaration","prefix":"pulse"},"pulse main":{"body":["pulse main() {","\tbeam \"${1:Hello, XPhage!}\"","}"],"description":"Program entry point","prefix":"main"}}
+{
+  "echo": {
+    "body": [
+      "~link \"task\"",
+      "",
+      "pulse main() {",
+      "\tatom e = echo_spawn(|| -> int { return ${1:42} })",
+      "\tbeam echo_wait(e)",
+      "\techo_free(e)",
+      "}"
+    ],
+    "description": "Spawn an Echo and wait for its result",
+    "prefix": "echo"
+  },
+  "for": {
+    "body": [
+      "for ${1:item} in ${2:items} {",
+      "\tbeam $1",
+      "}"
+    ],
+    "description": "For loop",
+    "prefix": "for"
+  },
+  "forge": {
+    "body": [
+      "forge ${1:Name} {",
+      "\t${2:field}: ${3:int}",
+      "}"
+    ],
+    "description": "Record type declaration",
+    "prefix": "forge"
+  },
+  "link": {
+    "body": [
+      "~link \"${1:json}\""
+    ],
+    "description": "Link a standard library module",
+    "prefix": "link"
+  },
+  "probe": {
+    "body": [
+      "probe ${1:value} {",
+      "\tdiverge ${2:Variant} -> $0",
+      "}"
+    ],
+    "description": "Pattern matching",
+    "prefix": "probe"
+  },
+  "probe result": {
+    "body": [
+      "probe ${1:result} {",
+      "\tdiverge Result.Ok(${2:value}) -> beam $2",
+      "\tdiverge Result.Err(${3:error}) -> beam $3",
+      "}"
+    ],
+    "description": "Match on a Result",
+    "prefix": "proberesult"
+  },
+  "pulse": {
+    "body": [
+      "pulse ${1:name}(${2:arg}: ${3:int}) -> ${4:int} {",
+      "\treturn $0",
+      "}"
+    ],
+    "description": "Function declaration",
+    "prefix": "pulse"
+  },
+  "pulse main": {
+    "body": [
+      "pulse main() {",
+      "\tbeam \"${1:Hello, XPhage!}\"",
+      "}"
+    ],
+    "description": "Program entry point",
+    "prefix": "main"
+  },
+  "fusion app": {
+    "prefix": "fusion",
+    "description": "Fusion .xui app with Scaffold, BeamBar and NavOrbit",
+    "body": [
+      "~link \"fusion-ui\"",
+      "",
+      "flux count: int = 0",
+      "",
+      "fusion ${1:App} {",
+      "    Scaffold {",
+      "        top_bar: BeamBar(\"${2:App}\")",
+      "        content: Orbit(weave().padding(16).gap(12).theme(background)) {",
+      "            Vision(f\"Count: {count}\").type(title, bold)",
+      "            Trigger(\"+\") { emit \"increment\" }",
+      "        }",
+      "        bottom_bar: NavOrbit {",
+      "            Trigger(\"Home\") { emit \"nav_home\" }",
+      "            Trigger(\"Search\") { emit \"nav_search\" }",
+      "        }",
+      "    }",
+      "}",
+      "",
+      "absorb \"increment\" { count = count + 1 }"
+    ]
+  },
+  "xui card": {
+    "prefix": "xuicard",
+    "description": "Fusion Signal card with weave modifiers",
+    "body": [
+      "Signal(weave().fill_width().corner_radius(16).padding(14, 16).theme(surface).elevation(2)) {",
+      "    Orbit {",
+      "        Vision(\"${1:Title}\").type(subtitle, semibold)",
+      "        Vision(\"${2:Body}\").type(body)",
+      "    }",
+      "}"
+    ]
+  },
+  "xui text field": {
+    "prefix": "xuitextfield",
+    "description": "Fusion TextField with absorb handler",
+    "body": [
+      "TextField(\"${1:Placeholder}\") { absorb \"${2:on_change}\" }.fill_width()"
+    ]
+  },
+  "xui search": {
+    "prefix": "xuisearch",
+    "description": "Fusion Probe search field",
+    "body": [
+      "Probe(\"${1:Search...}\") { absorb \"${2:on_search}\" }.fill_width()"
+    ]
+  },
+  "xui lazy list": {
+    "prefix": "xuilist",
+    "description": "Fusion Stream lazy list",
+    "body": [
+      "Stream(row_h: ${1:52}) {",
+      "    Vision(\"${2:Row}\")",
+      "}.weight(1)"
+    ]
+  },
+  "xui dialog": {
+    "prefix": "xuidialog",
+    "description": "Fusion Veil dialog",
+    "body": [
+      "Veil(\"${1:Title}\") {",
+      "    Vision(\"${2:Message}\")",
+      "    Trigger(\"OK\") { emit \"${3:ok}\" }",
+      "}"
+    ]
+  },
+  "xui sheet": {
+    "prefix": "xuisheet",
+    "description": "Fusion Rise bottom sheet",
+    "body": [
+      "Rise {",
+      "    Vision(\"${1:Title}\").type(subtitle, semibold)",
+      "    Trigger(\"${2:Action}\") { emit \"${3:action}\" }",
+      "}"
+    ]
+  },
+  "xui menu": {
+    "prefix": "xuimenu",
+    "description": "Fusion Fan menu",
+    "body": [
+      "Fan {",
+      "    Trigger(\"${1:Edit}\") { emit \"${2:edit}\" }",
+      "    Trigger(\"${3:Delete}\") { emit \"${4:delete}\" }",
+      "}"
+    ]
+  },
+  "xui flux": {
+    "prefix": "flux",
+    "description": "Reactive flux state",
+    "body": [
+      "flux ${1:name}: ${2:int} = ${3:0}"
+    ]
+  },
+  "xui component": {
+    "prefix": "xuicomponent",
+    "description": "Reusable forge .xui component",
+    "body": [
+      "forge ${1:Card}(title: str) {",
+      "    Signal(weave().fill_width().padding(14, 16).theme(surface)) {",
+      "        Vision(title).type(subtitle, semibold)",
+      "    }",
+      "}"
+    ]
+  }
+}
