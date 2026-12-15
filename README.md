@@ -21,7 +21,8 @@ Visual Studio Code.
 
 Install from
 [Open VSX](https://open-vsx.org/extension/xphage-lang/vscode-xphage)
-(search for `xphage-lang.vscode-xphage` in VS Code-compatible
+(verified `xphage-lang` namespace; search for
+`xphage-lang.vscode-xphage` in VS Code-compatible
 editors that use Open VSX), or download
 `vscode-xphage-0.1.0.vsix` from the
 [latest GitHub Release](https://github.com/xphage-lang/vscode-xphage/releases/latest)
