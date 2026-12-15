@@ -6,6 +6,25 @@ here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-15
+
+### Added
+
+- Fusion UI `.xui` vocabulary in the TextMate grammar: `fusion`,
+  `flux`, `emit` / `absorb`, widgets (including `Scaffold`,
+  `BeamBar`, `NavOrbit`, `Stream`, `Veil`, `Rise`, `Fan`,
+  `TextField` and `Probe`), `weave()` modifiers, Scaffold slots,
+  and theme/typography roles.
+- Fusion `.xui` snippets for apps, cards, text/search fields, lazy
+  lists, dialogs, sheets, menus, components and `flux` state.
+- Folding and on-enter indentation rules for `.xui` blocks.
+
+### Changed
+
+- README now documents the current compiler integration
+  (incremental LSP sync and document symbols) and recommends
+  XPhage compiler 0.2.3 or newer.
+
 ### Added
 
 - Release workflow publishes the packaged `.vsix` to Open VSX
