@@ -76,9 +76,9 @@
   },
   "fusion app": {
     "prefix": "fusion",
-    "description": "Fusion .xui app with Scaffold, BeamBar and NavOrbit",
+    "description": "PhageUI .xui app with Scaffold, BeamBar and NavOrbit",
     "body": [
-      "~link \"fusion-ui\"",
+      "~link \"phageui\"",
       "",
       "flux count: int = 0",
       "",
@@ -101,7 +101,7 @@
   },
   "xui card": {
     "prefix": "xuicard",
-    "description": "Fusion Signal card with weave modifiers",
+    "description": "PhageUI Signal card with weave modifiers",
     "body": [
       "Signal(weave().fill_width().corner_radius(16).padding(14, 16).theme(surface).elevation(2)) {",
       "    Orbit {",
@@ -113,21 +113,21 @@
   },
   "xui text field": {
     "prefix": "xuitextfield",
-    "description": "Fusion TextField with absorb handler",
+    "description": "PhageUI TextField with absorb handler",
     "body": [
       "TextField(\"${1:Placeholder}\") { absorb \"${2:on_change}\" }.fill_width()"
     ]
   },
   "xui search": {
     "prefix": "xuisearch",
-    "description": "Fusion Probe search field",
+    "description": "PhageUI Probe search field",
     "body": [
       "Probe(\"${1:Search...}\") { absorb \"${2:on_search}\" }.fill_width()"
     ]
   },
   "xui lazy list": {
     "prefix": "xuilist",
-    "description": "Fusion Stream lazy list",
+    "description": "PhageUI Stream lazy list",
     "body": [
       "Stream(row_h: ${1:52}) {",
       "    Vision(\"${2:Row}\")",
@@ -136,7 +136,7 @@
   },
   "xui dialog": {
     "prefix": "xuidialog",
-    "description": "Fusion Veil dialog",
+    "description": "PhageUI Veil dialog",
     "body": [
       "Veil(\"${1:Title}\") {",
       "    Vision(\"${2:Message}\")",
@@ -146,7 +146,7 @@
   },
   "xui sheet": {
     "prefix": "xuisheet",
-    "description": "Fusion Rise bottom sheet",
+    "description": "PhageUI Rise bottom sheet",
     "body": [
       "Rise {",
       "    Vision(\"${1:Title}\").type(subtitle, semibold)",
@@ -156,7 +156,7 @@
   },
   "xui menu": {
     "prefix": "xuimenu",
-    "description": "Fusion Fan menu",
+    "description": "PhageUI Fan menu",
     "body": [
       "Fan {",
       "    Trigger(\"${1:Edit}\") { emit \"${2:edit}\" }",
@@ -178,6 +178,35 @@
       "forge ${1:Card}(title: str) {",
       "    Signal(weave().fill_width().padding(14, 16).theme(surface)) {",
       "        Vision(title).type(subtitle, semibold)",
+      "    }",
+      "}"
+    ]
+  },
+  "vortex finally": {
+    "prefix": "vortex",
+    "description": "vortex / catch / finally block",
+    "body": [
+      "vortex {",
+      "\t$1",
+      "} catch ${2:err} {",
+      "\tbeam ${2:err}",
+      "} finally {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "xui kit card": {
+    "prefix": "xuikit",
+    "description": "PhageUI kit Card with Segmented and Stepper",
+    "body": [
+      "Card(\"${1:Profile}\") {",
+      "    Segmented(label: \"${2:Range}\", selected: 0) {",
+      "        emit \"${3:range_changed}\"",
+      "        Segment(\"${4:Day}\")",
+      "        Segment(\"${5:Week}\")",
+      "    }",
+      "    Stepper(value: ${6:1}, min: 0, max: 10, step: 1, label: \"${7:Quantity}\") {",
+      "        emit \"${8:quantity_changed}\"",
       "    }",
       "}"
     ]
