@@ -18,7 +18,7 @@ here. The format follows
 
 ### Added
 
-- Fusion UI `.xui` vocabulary in the TextMate grammar: `fusion`,
+- PhageUI `.xui` vocabulary in the TextMate grammar: `fusion`,
   `flux`, `emit` / `absorb`, widgets (including `Scaffold`,
   `BeamBar`, `NavOrbit`, `Stream`, `Veil`, `Rise`, `Fan`,
   `TextField` and `Probe`), `weave()` modifiers, Scaffold slots,

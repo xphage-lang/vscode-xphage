@@ -79,7 +79,7 @@
   "dependencies": {
     "vscode-languageclient": "^9.0.1"
   },
-  "description": "XPhage language support for VS Code: .xp/.xh/.xui/.xp0 highlighting (including Fusion UI vocabulary), diagnostics, completion, hover, go-to-definition and formatting via the xphage compiler (xphage lsp / xphage fmt).",
+  "description": "XPhage language support for VS Code: .xp/.xh/.xui/.xp0 highlighting (including PhageUI vocabulary), diagnostics, completion, hover, go-to-definition and formatting via the xphage compiler (xphage lsp / xphage fmt).",
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/vscode": "^1.85.0",

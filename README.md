@@ -12,7 +12,7 @@ compiler itself at [xphage-lang/XPhage](https://github.com/xphage-lang/XPhage)
 
 - Syntax highlighting for `.xp`, `.xh`, `.xui` and `.xp0` files
   (TextMate grammar, including `pulse` / `beam` / `probe` / `forge` /
-  `Echo`, f-strings, `~link`, and the Fusion UI `.xui` vocabulary:
+  `Echo`, f-strings, `~link`, and the PhageUI `.xui` vocabulary:
   `fusion` / `flux` / `emit` / `absorb`, widgets such as `Vision`,
   `Trigger`, `Orbit`, `Scaffold`, `BeamBar`, `NavOrbit`, `Stream`,
   `Veil`, `Rise`, `Fan`, `TextField` and `Probe`, plus `weave()`
