@@ -6,6 +6,24 @@ here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-31
+
+### Changed
+
+- The UI framework is now **PhageUI** (formerly Fusion UI): the
+  extension description, README, snippet descriptions and keywords
+  use the new name, and the `.xui` app snippet links `"phageui"`.
+  The `fusion` / `flux` `.xui` vocabulary itself is unchanged.
+- README and release notes recommend XPhage compiler 0.3.4 or newer.
+
+### Added
+
+- Grammar highlighting for `vortex` / `catch` / `finally` and the
+  PhageUI kit controls (`Card`, `Accordion`, `Select`, `Tooltip`,
+  `Skeleton`, `Spinner`, `Segmented`, `Stepper`), plus the
+  `.gradient` weave modifier.
+- Snippets for `vortex`/`catch`/`finally` and a PhageUI kit card.
+
 ## [0.1.2] - 2026-12-15
 
 ### Changed
