@@ -15,7 +15,9 @@ compiler itself at [xphage-lang/XPhage](https://github.com/xphage-lang/XPhage)
   `Echo`, f-strings, `~link`, and the PhageUI `.xui` vocabulary:
   `fusion` / `flux` / `emit` / `absorb`, widgets such as `Vision`,
   `Trigger`, `Orbit`, `Scaffold`, `BeamBar`, `NavOrbit`, `Stream`,
-  `Veil`, `Rise`, `Fan`, `TextField` and `Probe`, plus `weave()`
+  `Veil`, `Rise`, `Fan`, `TextField` and `Probe`, the kit controls
+  (`Card`, `Accordion`, `Select`, `Tooltip`, `Skeleton`, `Spinner`,
+  `Segmented`, `Stepper`), plus `weave()`
   modifiers and theme/typography roles)
 - Live diagnostics from the compiler's real semantic analyzer, with the
   same `XP` codes the compiler prints
@@ -25,7 +27,7 @@ compiler itself at [xphage-lang/XPhage](https://github.com/xphage-lang/XPhage)
 - Document formatting via `xphage fmt` — the compiler's own idempotent
   formatter, in the standard library style
 - Snippets for `pulse main`, `forge`, `probe`, `~link`, Echo, and
-  Fusion `.xui` apps, cards, text/search fields, lazy lists,
+  PhageUI `.xui` apps, cards, text/search fields, lazy lists,
   dialogs, sheets, menus, components and `flux` state
 
 ## Try it
@@ -45,7 +47,7 @@ Install from
 (verified `xphage-lang` namespace; search for
 `xphage-lang.vscode-xphage` in VS Code-compatible
 editors that use Open VSX), or download
-`vscode-xphage-0.1.2.vsix` from the
+`vscode-xphage-0.1.3.vsix` from the
 [latest GitHub Release](https://github.com/xphage-lang/vscode-xphage/releases/latest)
 and install it as below. The extension is not on the VS Code
 Marketplace yet; that channel will be announced here when it is
@@ -58,13 +60,13 @@ live.
    git clone https://github.com/xphage-lang/vscode-xphage
    cd vscode-xphage
    npm ci
-   npm run package   # builds vscode-xphage-0.1.2.vsix
+   npm run package   # builds vscode-xphage-0.1.3.vsix
    ```
 
 2. Install the `.vsix`:
 
    ```sh
-   code --install-extension vscode-xphage-0.1.2.vsix
+   code --install-extension vscode-xphage-0.1.3.vsix
    ```
 
    Or in VS Code: Extensions view → `...` menu → **Install from
@@ -74,7 +76,7 @@ live.
 
 ## Requirements
 
-**XPhage compiler 0.2.4 or newer** is recommended. The extension
+**XPhage compiler 0.3.4 or newer** is recommended. The extension
 drives `xphage lsp` and `xphage fmt` from the installed compiler,
 so diagnostics, completion, hover, go-to-definition, document
 symbols and formatting follow that compiler version. Syntax
