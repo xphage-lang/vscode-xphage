@@ -78,7 +78,7 @@
           "name": "keyword.declaration.xphage"
         },
         {
-          "match": "\\b(if|elif|else|while|for|in|probe|diverge|return|break|continue|spawn|yield|await|unsafe)\\b",
+          "match": "\\b(if|elif|else|while|for|in|probe|diverge|return|break|continue|spawn|yield|await|unsafe|vortex|catch|finally)\\b",
           "name": "keyword.control.xphage"
         },
         {
@@ -187,11 +187,11 @@
           "name": "keyword.control.xui.xphage"
         },
         {
-          "match": "\\b(Beacon|BeamBar|Choice|Divider|Fan|Glyph|Halo|Image|Input|Mesh|NavOrbit|OrbitH|Orbit|Probe|PulseBar|Rise|Scaffold|Signal|Slider|Spacer|Stream|Tag|TextField|Tick|Toggle|Trigger|Veil|Vision)\\b",
+          "match": "\\b(Beacon|BeamBar|Choice|Divider|Fan|Glyph|Halo|Image|Input|Mesh|NavOrbit|OrbitH|Orbit|Probe|PulseBar|Rise|Scaffold|Signal|Slider|Spacer|Stream|Tag|TextField|Tick|Toggle|Trigger|Veil|Vision|Card|Accordion|Select|Tooltip|Skeleton|Spinner|Segmented|Stepper|Segment)\\b",
           "name": "support.class.xui.xphage"
         },
         {
-          "match": "(?<=\\.)(padding|background|color|corner_radius|width|height|fill_width|fill_height|fill|weight|gap|foreground|font_scale|size|align|justify|font_size|font_weight|letter_spacing|type|shadow|elevation|alpha|rotate|scale|translate|disabled|theme|keyboard|multiline)\\b",
+          "match": "(?<=\\.)(padding|background|color|corner_radius|width|height|fill_width|fill_height|fill|weight|gap|foreground|font_scale|size|align|justify|font_size|font_weight|letter_spacing|type|shadow|elevation|alpha|rotate|scale|translate|disabled|theme|keyboard|multiline|gradient)\\b",
           "name": "support.function.modifier.xui.xphage"
         },
         {
