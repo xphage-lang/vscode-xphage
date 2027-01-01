@@ -1,10 +1,10 @@
 # XPhage for VS Code
 
-Official [XPhage](https://xphage-lang.github.io/) language support for
+Official [XPhage](https://xphage.eu.cc/) language support for
 Visual Studio Code.
 
-New to XPhage? Start with [The XPhage Book](https://xphage-lang.github.io/book/),
-browse packages on [Spore](https://xphage-lang.github.io/Spore/), and see the
+New to XPhage? Start with [The XPhage Book](https://xphage.eu.cc/book/),
+browse packages on [Spore](https://xphage.eu.cc/Spore/), and see the
 compiler itself at [xphage-lang/XPhage](https://github.com/xphage-lang/XPhage)
 — a star there helps other developers find the language.
 
@@ -86,7 +86,7 @@ The extension drives the `xphage` compiler binary; it does not bundle
 one. Install the compiler first, for example with
 [xforge](https://github.com/xphage-lang/xforge) (which installs the
 compiler and XPM together), or follow the
-[install guide](https://xphage-lang.github.io/install/). In GitHub
+[install guide](https://xphage.eu.cc/install/). In GitHub
 Actions, use
 [setup-xphage](https://github.com/xphage-lang/setup-xphage).
 
@@ -126,5 +126,5 @@ Press `F5` in VS Code to launch an Extension Development Host.
 ## License
 
 AGPL-3.0, like the rest of the XPhage ecosystem tools. By
-[AeonCoreX](https://xphage-lang.github.io/) — *From Silicon to the
+[AeonCoreX](https://xphage.eu.cc/) — *From Silicon to the
 Stars*.
